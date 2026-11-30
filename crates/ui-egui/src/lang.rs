@@ -107,7 +107,7 @@ pub fn picker(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let label = ui.label(tr("Interface language:"));
         let now = current();
-        craft_ui::ComboBox::from_id_salt("interface_language")
+        egui::ComboBox::from_id_salt("interface_language")
             .selected_text(now.name())
             .show_ui(ui, |ui| {
                 for l in Language::ALL {
