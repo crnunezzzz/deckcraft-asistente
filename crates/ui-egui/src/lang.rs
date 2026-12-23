@@ -158,7 +158,13 @@ pub fn slide_of(n: usize, total: usize) -> String {
 fn spanish() -> &'static HashMap<&'static str, &'static str> {
     static MAP: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
     // The first catalogue wins where both have a text.
-    MAP.get_or_init(|| es_more::ES.iter().chain(ES).copied().collect())
+    MAP.get_or_init(|| {
+        let mut map: HashMap<&'static str, &'static str> = es_more::ES.iter().chain(ES).copied().collect();
+        // The empty diagram placeholder keeps the file format's own prompt in English: its key
+        // comes from the model, so the brand name stays out of this crate's display strings.
+        map.insert(deckcraft_model::PhType::Diagram.prompt(), "Haga clic en el icono para agregar un diagrama");
+        map
+    })
 }
 
 /// `text` in the interface language: its translation, or `text` itself.
@@ -206,7 +212,7 @@ const ES: &[(&str, &str)] = &[
     ("Layout", "Diseño"),
     ("Present", "Presentar"),
     ("Chart Design", "Diseño de gráfico"),
-    ("SmartArt Design", "Diseño de SmartArt"),
+    ("SmartArt Design", "Diseño de diagrama"),
     ("Playback", "Reproducción"),
     ("Slide Master", "Patrón de diapositivas"),
     ("Handout Master", "Patrón de documentos"),
@@ -482,7 +488,7 @@ const ES: &[(&str, &str)] = &[
     ("More Columns…", "Más columnas…"),
     ("Text Direction", "Dirección del texto"),
     ("Align Text", "Alinear texto"),
-    ("Convert to SmartArt", "Convertir en SmartArt"),
+    ("Convert to Diagram", "Convertir en diagrama"),
     ("Right-to-Left Text Direction", "Dirección del texto de derecha a izquierda"),
     ("Shapes", "Formas"),
     ("Arrange", "Organizar"),
@@ -538,7 +544,7 @@ const ES: &[(&str, &str)] = &[
     ("Search icons", "Buscar iconos"),
     ("No icons match.", "Ningún icono coincide."),
     ("Models", "Modelos 3D"),
-    ("SmartArt", "SmartArt"),
+    ("Diagram", "Diagrama"),
     ("Chart", "Gráfico"),
     ("Zoom", "Zoom"),
     ("Zoom…", "Zoom…"),
@@ -566,7 +572,7 @@ const ES: &[(&str, &str)] = &[
     ("Header", "Encabezado"),
     ("Footer", "Pie de página"),
     ("Footers", "Pies de página"),
-    ("WordArt", "WordArt"),
+    ("Decorative Text", "Texto decorativo"),
     ("Date & Time", "Fecha y hora"),
     ("Date and Time", "Fecha y hora"),
     ("Date and time", "Fecha y hora"),
@@ -888,7 +894,7 @@ const ES: &[(&str, &str)] = &[
     ("Demote", "Disminuir nivel"),
     ("Convert to Text", "Convertir en texto"),
     ("Convert to Shapes", "Convertir en formas"),
-    ("Choose a SmartArt Graphic", "Elegir un gráfico SmartArt"),
+    ("Choose a Diagram Graphic", "Elegir un diagrama"),
     // Media.
     ("Play", "Reproducir"),
     ("Pause", "Pausa"),

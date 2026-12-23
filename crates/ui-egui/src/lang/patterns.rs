@@ -76,7 +76,7 @@ const ES: &[(&str, &str)] = &[
     ("Text: {}", "Texto: {}"),
     ("Gradient stop {n}", "Punto de degradado {n}"),
     ("Style {n}", "Estilo {n}"),
-    ("WordArt style {n}", "Estilo de WordArt {n}"),
+    ("Decorative Text style {n}", "Estilo de texto decorativo {n}"),
     ("Action Button: {}", "Botón de acción: {}"),
     ("Align text to the {} of the cell", "Alinear el texto en la parte {} de la celda"),
     ("align text to the {} of the cell", "alinear el texto en la parte {} de la celda"),
